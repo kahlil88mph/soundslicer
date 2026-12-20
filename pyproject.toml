@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "soundslicer"
+version = "0.1.0"
+description = "Trim silence from the start and end of audio files (mpTrim-style) for Linux"
+requires-python = ">=3.10"
+license = "GPL-3.0-or-later"
+dependencies = ["numpy", "PyGObject"]
+
+[project.scripts]
+soundslicer-cli = "soundslicer.cli:main"
+
+[project.gui-scripts]
+soundslicer = "soundslicer.gui:main"
+
+[tool.setuptools]
+packages = ["soundslicer"]
