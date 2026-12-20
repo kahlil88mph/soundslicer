@@ -3,9 +3,14 @@
 set -e
 here=$(cd "$(dirname "$0")" && pwd)
 prefix=${PREFIX:-$HOME/.local}
-mkdir -p "$prefix/bin" "$prefix/share/applications"
+apps="$prefix/share/applications"
+icons="$prefix/share/icons/hicolor"
+mkdir -p "$prefix/bin" "$apps" "$icons/scalable/apps"
 ln -sf "$here/bin/soundslicer" "$prefix/bin/soundslicer"
 ln -sf "$here/bin/soundslicer-cli" "$prefix/bin/soundslicer-cli"
-cp "$here/soundslicer.desktop" "$prefix/share/applications/"
-command -v update-desktop-database >/dev/null && update-desktop-database "$prefix/share/applications" || true
-echo "Installed to $prefix/bin (make sure it is on your PATH)."
+rm -f "$apps/soundslicer.desktop"  # name used by older versions
+cp "$here/data/io.github.soundslicer.desktop" "$apps/"
+cp "$here/data/icons/io.github.soundslicer.svg" "$icons/scalable/apps/"
+command -v gtk-update-icon-cache >/dev/null && gtk-update-icon-cache -q -t "$icons" || true
+command -v update-desktop-database >/dev/null && update-desktop-database "$apps" || true
+echo "Installed to $prefix (make sure $prefix/bin is on your PATH)."

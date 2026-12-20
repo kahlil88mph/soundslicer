@@ -20,6 +20,9 @@ import numpy as np  # noqa: E402
 from . import core  # noqa: E402
 
 APP_ID = "io.github.soundslicer"
+# Icons shipped in the source tree, so the icon also shows when run uninstalled.
+ICON_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                        "data", "icons")
 
 RED = (0.88, 0.20, 0.20)
 ORANGE = (0.96, 0.55, 0.10)
@@ -1284,6 +1287,13 @@ class App(Adw.Application):
             self.win = Window(self)
         return self.win
 
+    def do_startup(self):
+        Adw.Application.do_startup(self)
+        display = Gdk.Display.get_default()
+        if display is not None and os.path.isdir(ICON_DIR):
+            Gtk.IconTheme.get_for_display(display).add_search_path(ICON_DIR)
+        Gtk.Window.set_default_icon_name(APP_ID)
+
     def do_activate(self):
         self._window().present()
 
@@ -1299,6 +1309,8 @@ def main(argv=None) -> int:
     except core.SliceError as e:
         print(e, file=sys.stderr)
         return 2
+    GLib.set_prgname(APP_ID)  # window class matches the .desktop file's StartupWMClass
+    GLib.set_application_name("SoundSlicer")
     return App().run(argv if argv is not None else sys.argv)
 
 

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <title>SoundSlicer</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3d8ff0"/>
+      <stop offset="1" stop-color="#1a5fb4"/>
+    </linearGradient>
+    <linearGradient id="cut" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffa348"/>
+      <stop offset="1" stop-color="#e66100"/>
+    </linearGradient>
+  </defs>
+  <!-- tile -->
+  <rect x="6" y="10" width="116" height="112" rx="24" fill="#0b3d75" opacity="0.35"/>
+  <rect x="6" y="6" width="116" height="112" rx="24" fill="url(#bg)"/>
+  <rect x="6.5" y="6.5" width="115" height="111" rx="23.5" fill="none" stroke="#ffffff" stroke-opacity="0.18"/>
+  <!-- centre line -->
+  <rect x="16" y="63" width="96" height="2" rx="1" fill="#ffffff" opacity="0.25"/>
+  <!-- waveform -->
+  <g fill="#ffffff">
+    <rect x="16" y="41" width="7" height="46" rx="3.5"/>
+    <rect x="27" y="27" width="7" height="74" rx="3.5"/>
+    <rect x="38" y="40" width="7" height="48" rx="3.5"/>
+    <rect x="49" y="53" width="7" height="22" rx="3.5"/>
+    <rect x="72" y="53" width="7" height="22" rx="3.5"/>
+    <rect x="83" y="39" width="7" height="50" rx="3.5"/>
+    <rect x="94" y="27" width="7" height="74" rx="3.5"/>
+    <rect x="105" y="43" width="7" height="42" rx="3.5"/>
+  </g>
+  <!-- cut marker -->
+  <g>
+    <rect x="60.5" y="24" width="7" height="84" rx="3" fill="#000000" opacity="0.18" transform="translate(1.5 1.5)"/>
+    <rect x="60.5" y="24" width="7" height="84" rx="3" fill="url(#cut)"/>
+    <path d="M52 16 H76 L64 30 Z" fill="url(#cut)" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round"/>
+  </g>
+</svg>

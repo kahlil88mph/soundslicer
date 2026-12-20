@@ -1,3 +1,5 @@
+<img src="data/icons/io.github.soundslicer.svg" width="96" align="right" alt="">
+
 # SoundSlicer
 
 An mpTrim-style tool for Linux. It finds and removes the silence at the start and
@@ -69,7 +71,7 @@ sudo pacman -S --needed ffmpeg python-numpy python-gobject gtk4 libadwaita gst-p
 ```
 
 `install.sh` links `soundslicer` and `soundslicer-cli` into `~/.local/bin` and
-adds a menu entry.
+adds a menu entry with the app icon.
 
 ### Splitting in the GUI
 

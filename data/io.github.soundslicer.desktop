@@ -1,10 +1,11 @@
 [Desktop Entry]
 Type=Application
 Name=SoundSlicer
-GenericName=Audio Silence Trimmer
-Comment=Trim silence from the start and end of audio files
+GenericName=Audio Trimmer and Splitter
+Comment=Trim silence and split tracks in audio files
 Exec=soundslicer %F
-Icon=audio-x-generic
+Icon=io.github.soundslicer
 Terminal=false
+StartupWMClass=io.github.soundslicer
 Categories=AudioVideo;Audio;AudioVideoEditing;
 MimeType=audio/mpeg;audio/flac;audio/x-flac;audio/ogg;audio/x-vorbis+ogg;audio/opus;audio/x-wav;audio/wav;audio/mp4;audio/x-m4a;audio/aac;audio/x-aiff;audio/x-ms-wma;
